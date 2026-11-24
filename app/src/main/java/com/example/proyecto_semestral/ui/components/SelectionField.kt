@@ -22,6 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -34,7 +35,8 @@ fun SelectionField(
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    placeholder: String = BUSINESS_SIZE_PLACEHOLDER
+    placeholder: String = BUSINESS_SIZE_PLACEHOLDER,
+    testTag: String? = null
 ) {
     var expanded by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(12.dp)
@@ -42,6 +44,7 @@ fun SelectionField(
     Box(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
+                .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
                 .fillMaxWidth()
                 .heightIn(min = 56.dp)
                 .background(
@@ -81,8 +84,11 @@ fun SelectionField(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
-            options.forEach { option ->
+            options.forEachIndexed { index, option ->
                 DropdownMenuItem(
+                    modifier = if (testTag != null) {
+                        Modifier.testTag("${testTag}_option_$index")
+                    } else Modifier,
                     text = { Text(option) },
                     onClick = {
                         onValueChange(option)

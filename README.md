@@ -256,6 +256,51 @@ Para compilar desde Windows:
 .\gradlew.bat :app:assembleDebug
 ```
 
+## Pruebas automatizadas
+
+Se agregaron **20 pruebas**, cinco por cada categoría de la pauta. Cada prueba incluye un comentario en español que explica qué verifica.
+
+| Categoría | Archivo | Casos cubiertos |
+|---|---|---|
+| Lógica de negocio | `app/src/test/java/com/example/proyecto_semestral/business/RecipeListBusinessTest.kt` | Catálogo vacío, resultados con paginación, error de dominio, acumulación de páginas y reintento con filtros. |
+| Mocks con MockK | `app/src/test/java/com/example/proyecto_semestral/mocks/ContactRepositoryMockTest.kt` | Normalización de datos, campos opcionales, HTTP 400, HTTP 500 y fallo de conexión. |
+| Corrutinas | `app/src/test/java/com/example/proyecto_semestral/coroutines/ContactCoroutinesTest.kt` | Espera con tiempo virtual, secuencia de StateFlow, segundo envío durante una operación, fallo suspendido y reintento tras error inesperado. |
+| UI con Compose | `app/src/androidTest/java/com/example/proyecto_semestral/ui/FormComponentsTest.kt` | Etiqueta y estado del botón, clic habilitado, clic deshabilitado, apertura del selector y selección con cierre del menú. |
+
+### Herramientas y aislamiento
+
+- **JUnit 4** ejecuta las pruebas; **Kotest Assertions** aporta las aserciones locales y **MockK** simula los repositorios y la API.
+- **kotlinx-coroutines-test** controla las corrutinas sin esperas reales. `MainDispatcherRule` sustituye `Dispatchers.Main` y lo restaura tras cada prueba.
+- Las pruebas de Compose usan **androidx.compose.ui:ui-test-junit4**, compatible con el runner AndroidJUnitRunner del proyecto. La referencia a JUnit 5 en la pauta no corresponde al runner de este artefacto.
+- Las 15 pruebas locales corren en la JVM. Las cinco pruebas de UI son instrumentadas y requieren un emulador o dispositivo Android conectado.
+- Ninguna de estas 20 pruebas necesita los microservicios ni una conexión al backend. Se conservan las dos pruebas de ejemplo originales, por lo que la suite completa contiene 22 pruebas.
+
+### Buenas prácticas aplicadas
+
+- Los componentes bajo prueba se localizan con `onNodeWithTag`: el botón recibe `Modifier.testTag`, y `SelectionField` admite un `testTag` opcional para el campo y etiquetas derivadas para sus opciones. Los textos se comprueban como contenido, no como identificadores.
+- Las esperas asíncronas usan `runTest`, `runCurrent`, `advanceTimeBy` y `advanceUntilIdle`, sin `Thread.sleep()`.
+- Cada prueba tiene un nombre descriptivo y un comentario que explica su objetivo.
+- Los mocks y los estados se crean por prueba; las respuestas son controladas y no requieren red. Compose sincroniza las interacciones y `runOnIdle` permite comprobar los callbacks.
+- Se separan las pruebas locales en `src/test` y las instrumentadas en `src/androidTest`.
+
+### Ejecutar desde PowerShell
+
+```powershell
+# Pruebas locales: las 15 nuevas y la prueba de ejemplo existente.
+.\gradlew.bat :app:testDebugUnitTest
+
+# Pruebas de UI: las 5 nuevas y la prueba instrumentada de ejemplo existente.
+.\gradlew.bat :app:connectedDebugAndroidTest
+
+# Compilar las pruebas instrumentadas sin ejecutarlas en un dispositivo.
+.\gradlew.bat :app:assembleDebugAndroidTest
+```
+
+Reportes HTML:
+
+- Locales: `app/build/reports/tests/testDebugUnitTest/index.html`.
+- Instrumentadas: `app/build/reports/androidTests/connected/debug/index.html`.
+
 ## Proyecto académico
 
 Desarrollado como parte del proyecto semestral de Desarrollo de Aplicaciones Móviles.
