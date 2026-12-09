@@ -1,10 +1,33 @@
 <div align="center">
-  <img src="app/src/main/res/drawable/logo_v3.png" alt="Logo de Master Martini" width="220" />
+  <img src="docs/readme/banner.svg" alt="Master Martini · Aprende, crea, crece" width="100%" />
+  <br />
+  <img src="app/src/main/res/drawable/logo_v3.png" alt="Logo original de Master Martini" width="115" />
 
   # Master Martini
 
-  **Aplicación móvil educativa de recetas y cursos de pastelería.**
+  **Aplicación Android educativa de recetas, cursos y técnicas de pastelería.**
+
+  ![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+  ![Kotlin](https://img.shields.io/badge/Kotlin-Mobile-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+  ![Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+  ![MVVM](https://img.shields.io/badge/Arquitectura-MVVM-00574F?style=flat-square)
+
+  [Descripción](#descripción) · [Capturas](#capturas) · [Tecnologías](#tecnologías) · [Funcionalidades](#funcionalidades) · [Arquitectura](#arquitectura) · [Instalación](#requisitos) · [Pruebas](#pruebas-automatizadas)
 </div>
+
+---
+
+## Índice de documentación
+
+| Experiencia y desarrollo | Documentación técnica |
+| :--- | :--- |
+| [Descripción](#descripción) · [Capturas](#capturas) | [Arquitectura](#arquitectura) · [Conexión con el backend](#conexión-con-el-backend) |
+| [Tecnologías](#tecnologías) · [Funcionalidades](#funcionalidades) | [Panel de administración](#panel-de-administración) |
+| [Datos de demostración](#datos-de-demostración) | [Privacidad y almacenamiento](#privacidad-y-almacenamiento) · [Permisos](#permisos) |
+| [Requisitos](#requisitos) · [Ejecución](#ejecución) | [Estructura principal](#estructura-principal) · [Pruebas automatizadas](#pruebas-automatizadas) |
+
+
+---
 
 ## Descripción
 
@@ -12,7 +35,100 @@ Master Martini es una aplicación Android desarrollada como proyecto semestral. 
 
 La app incluye autenticación con JWT, almacenamiento seguro del token, listado paginado de recetas, detalle de recetas y un **panel de administración** para crear contenido.
 
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
+## Capturas
+
+<div align="center">
+  <img src="docs/readme/vista-previa.png" alt="Maqueta ilustrativa de seis pantallas de Master Martini" width="100%" />
+</div>
+
+> Vista previa ilustrativa generada a partir de las pantallas reales, con recetas y cursos de ejemplo. No representa una ejecución con el backend conectado ni confirma funciones adicionales como favoritos o inscripción. Las capturas originales tomadas sin conexión están disponibles abajo.
+
+<details>
+<summary><b>Ver las siete capturas originales (backend desconectado)</b></summary>
+<br/>
+<table>
+<tr><th>Inicio</th><th>Explorar · carga</th><th>Explorar · reintento</th></tr>
+<tr><td align="center"><img src="docs/readme/inicio.png" alt="Inicio" width="210"/></td><td align="center"><img src="docs/readme/explorar-carga.png" alt="Explorar · carga" width="210"/></td><td align="center"><img src="docs/readme/explorar-error.png" alt="Explorar · reintento" width="210"/></td></tr>
+<tr><th>Filtro de recetas</th><th>Filtro de cursos</th></tr>
+<tr><td align="center"><img src="docs/readme/recetas.png" alt="Filtro de recetas" width="210"/></td><td align="center"><img src="docs/readme/cursos.png" alt="Filtro de cursos" width="210"/></td></tr>
+<tr><th>Contacto</th><th>Perfil de invitado</th></tr>
+<tr><td align="center"><img src="docs/readme/contacto.png" alt="Contacto" width="210"/></td><td align="center"><img src="docs/readme/perfil.png" alt="Perfil de invitado" width="210"/></td></tr>
+</table>
+</details>
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
+## Tecnologías
+
+<div align="center">
+  <img src="docs/readme/tecnologias.png" alt="Presentación ilustrativa del stack tecnológico" width="100%" />
+</div>
+
+> Gráfico ilustrativo: la versión de pruebas utilizada es JUnit 4, como se detalla en la tabla. Los símbolos del gráfico no son necesariamente los logotipos oficiales.
+
+| Área | Librerías y componentes |
+| :--- | :--- |
+| Interfaz | Jetpack Compose, Material 3, Navigation Compose, Android SDK 36 |
+| Red | Retrofit 2.11, Gson, OkHttp 4.12 |
+| Persistencia y seguridad | DataStore Preferences, Android Keystore, AES/GCM, JWT |
+| Multimedia | Coil Compose, android-youtube-player 13.0.0 |
+| Pruebas | JUnit 4, MockK, Kotest Assertions, kotlinx-coroutines-test, Compose UI Test |
+| Construcción | Gradle con Kotlin DSL |
+
+<details>
+<summary><b>Ver listado original de tecnologías y versiones</b></summary>
+
+- Kotlin
+- Jetpack Compose
+- Material 3
+- Android SDK 36
+- Gradle con Kotlin DSL
+- Retrofit 2.11 + Gson
+- OkHttp 4.12
+- DataStore Preferences
+- Coil Compose
+- android-youtube-player 13.0.0
+
+</details>
+
+<p align="center">
+  <a href="https://kotlinlang.org/"><img src="https://skillicons.dev/icons?i=kotlin&theme=dark" width="48" alt="Kotlin" /></a>
+  <a href="https://developer.android.com/"><img src="https://skillicons.dev/icons?i=androidstudio&theme=dark" width="48" alt="Android Studio" /></a>
+  <a href="https://spring.io/projects/spring-boot"><img src="https://skillicons.dev/icons?i=spring&theme=dark" width="48" alt="Spring" /></a>
+  <a href="https://www.mysql.com/"><img src="https://skillicons.dev/icons?i=mysql&theme=dark" width="48" alt="MySQL" /></a>
+  <a href="https://gradle.org/"><img src="https://skillicons.dev/icons?i=gradle&theme=dark" width="48" alt="Gradle" /></a>
+  <a href="https://git-scm.com/"><img src="https://skillicons.dev/icons?i=git&theme=dark" width="48" alt="Git" /></a>
+  <a href="https://github.com/"><img src="https://skillicons.dev/icons?i=github&theme=dark" width="48" alt="GitHub" /></a>
+</p>
+
+Los iconos enlazan a la documentación o sitio de cada tecnología.
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Funcionalidades
+
+| Módulo | Experiencia |
+| :--- | :--- |
+| 🍰 Recetas | Búsqueda, categorías, ingredientes y preparación |
+| 🎓 Cursos | Objetivos, lecciones y videos |
+| 🔐 Autenticación | JWT, restauración de sesión y acceso invitado |
+| 👤 Perfil | Datos de cuenta, negocio y foto |
+| ✉️ Contacto | Consultas al microservicio |
+| 🛡️ Administración | Gestión de contenido, categorías y consultas |
+
+<details>
+<summary><b>Ver todas las funcionalidades originales (16)</b></summary>
 
 - Registro e inicio de sesión con JWT.
 - Exploración del catálogo como invitado; el inicio de sesión es opcional para recetas y cursos.
@@ -31,13 +147,40 @@ La app incluye autenticación con JWT, almacenamiento seguro del token, listado 
 - Navegación implementada con Navigation Compose.
 - **Panel de administración** para crear, editar y eliminar recetas y cursos, gestionar lecciones, categorías y consultas de contacto.
 
+</details>
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Datos de demostración
 
 Puedes descargar y ejecutar en MySQL Workbench el script con cuatro recetas y cuatro cursos publicados. Incluye ingredientes, pasos, objetivos, lecciones y enlaces reales de video; las imágenes quedan vacías para agregarlas posteriormente desde el panel.
 
 [Descargar `inserts_master_martini.txt`](docs/inserts_master_martini.txt)
 
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Arquitectura
+
+```mermaid
+flowchart TD
+    A[Android · Jetpack Compose] --> B[ViewModels · MVVM]
+    B --> C[Repositorios · Retrofit]
+    C --> G[API Gateway :8083]
+    G --> R[Recetas :8090]
+    G --> U[Cursos :8091]
+    G --> T[Contacto :8092]
+    G --> H[Auth :8094]
+    R --> DB[(MySQL)]
+    U --> DB
+    T --> DB
+    H --> DB
+```
 
 La app mantiene el patrón **MVVM** con separación por capas:
 
@@ -54,6 +197,11 @@ Reglas del proyecto:
 - Los DTOs viven en `data/dto`.
 - Retrofit y DataStore nunca se usan directamente desde `ui`.
 - El mapeo DTO → modelo es privado dentro de cada repositorio.
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
 
 ## Conexión con el backend
 
@@ -73,17 +221,16 @@ http://10.0.2.2:8083/     (emulador Android)
 
 > `10.0.2.2` solo funciona en el emulador. En un teléfono físico hay que usar la IP LAN del PC y agregarla a `network_security_config.xml`.
 
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Panel de administración
 
 ### Acceso restringido
 
-El panel **solo** es accesible para la cuenta:
-
-```text
-Correo:     admin@mastermartini.cl
-Contraseña: Admin1234
-Rol:        ADMIN
-```
+El panel está restringido a la cuenta administrativa configurada con rol `ADMIN`. Las credenciales se gestionan de forma privada; no deben publicarse en el repositorio.
 
 La validación se hace en dos niveles:
 
@@ -111,7 +258,8 @@ Si un usuario normal inicia sesión, no ve ninguna entrada al panel. Si intenta 
 - Agregar lecciones con título, descripción, orden, URL de video y duración.
 - Eliminar cursos y sus lecciones con confirmación.
 
-### Endpoints utilizados por el panel
+<details>
+<summary><b>Endpoints utilizados por el panel</b></summary>
 
 ```text
 GET    /api/v1/admin/recipes              Listar todas las recetas
@@ -136,7 +284,9 @@ GET    /api/cursos/{id}                   Detalle, objetivos y lecciones
 POST   /api/contacto                      Enviar formulario de contacto
 ```
 
-### Almacenamiento de imágenes
+</details>
+<details>
+<summary><b>Almacenamiento de imágenes</b></summary>
 
 Las imágenes se envían como `multipart/form-data` y se guardan directamente en MySQL:
 
@@ -146,6 +296,7 @@ Las imágenes se envían como `multipart/form-data` y se guardan directamente en
 
 La columna `imagen_url` solo conserva la ruta lógica `/imagenes/recetas/{id}`, `/imagenes/cursos/{id}` o `/imagenes/perfiles/{usuarioId}`. El Gateway resuelve esas rutas leyendo el binario desde la base de datos, por lo que no se usan carpetas de archivos en disco.
 
+</details>
 ### Perfil de usuario
 
 Desde la pestaña **Perfil** de la barra inferior, un usuario autenticado puede:
@@ -162,7 +313,8 @@ POST   /api/auth/perfil/foto              Subir foto de perfil (multipart)
 GET    /imagenes/perfiles/{usuarioId}     Obtener la foto de perfil
 ```
 
-### Categorías iniciales
+<details>
+<summary><b>Categorías iniciales</b></summary>
 
 Las bases de datos se crean con Liquibase. Para que los formularios tengan opciones desde el primer arranque, se insertan categorías iniciales:
 
@@ -173,7 +325,9 @@ Cursos:   Coctelería · Repostería · Barismo · Técnicas básicas
 
 Si se eliminan todas las categorías de un microservicio, el formulario correspondiente muestra un aviso y no permite guardar hasta que exista al menos una.
 
-### Archivos del panel
+</details>
+<details>
+<summary><b>Archivos del panel</b></summary>
 
 ```text
 data/dto/admin/                 DTOs de creación de recetas y cursos
@@ -189,6 +343,13 @@ ui/screens/admin/AdminLessonDialog.kt
 ui/screens/admin/AdminFormComponents.kt
 ```
 
+</details>
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Privacidad y almacenamiento
 
 - El token JWT se guarda cifrado con **AES/GCM** en DataStore Preferences; la clave permanece en **Android Keystore**.
@@ -196,24 +357,24 @@ ui/screens/admin/AdminFormComponents.kt
 - Si el backend responde `401`, la sesión se limpia y la app vuelve al inicio como invitado.
 - No se almacenan imágenes del dispositivo ni datos sensibles adicionales; la foto de perfil se envía al backend y se sirve desde `ms-auth`.
 
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Permisos
 
 Solo se declara `INTERNET`, necesario para consumir el Gateway y reproducir videos de YouTube. La selección de imágenes usa el selector de fotos del sistema, por lo que no requiere acceso general al almacenamiento.
 
-## Tecnologías
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
 
-- Kotlin
-- Jetpack Compose
-- Material 3
-- Android SDK 36
-- Gradle con Kotlin DSL
-- Retrofit 2.11 + Gson
-- OkHttp 4.12
-- DataStore Preferences
-- Coil Compose
-- android-youtube-player 13.0.0
+
+---
 
 ## Estructura principal
+
+<details>
+<summary><b>Explorar árbol de archivos</b></summary>
 
 ```text
 app/src/main/java/com/example/proyecto_semestral/
@@ -234,6 +395,13 @@ app/src/main/java/com/example/proyecto_semestral/
 └── MainActivity.kt     # Punto de entrada
 ```
 
+</details>
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Requisitos
 
 - Android Studio.
@@ -241,6 +409,11 @@ app/src/main/java/com/example/proyecto_semestral/
 - Android SDK 36.
 - Dispositivo o emulador con Android 7.0 (API 24) o superior.
 - Los microservicios y el API Gateway en ejecución.
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
 
 ## Ejecución
 
@@ -256,7 +429,18 @@ Para compilar desde Windows:
 .\gradlew.bat :app:assembleDebug
 ```
 
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Pruebas automatizadas
+
+| Lógica de negocio | Mocks | Corrutinas | UI Compose | Total con ejemplos |
+| :---: | :---: | :---: | :---: | :---: |
+| 5 | 5 | 5 | 5 | 22 |
+
+> Conteo documentado en el proyecto; no implica que las pruebas hayan sido ejecutadas para esta edición del README.
 
 Se agregaron **20 pruebas**, cinco por cada categoría de la pauta. Cada prueba incluye un comentario en español que explica qué verifica.
 
@@ -267,7 +451,8 @@ Se agregaron **20 pruebas**, cinco por cada categoría de la pauta. Cada prueba 
 | Corrutinas | `app/src/test/java/com/example/proyecto_semestral/coroutines/ContactCoroutinesTest.kt` | Espera con tiempo virtual, secuencia de StateFlow, segundo envío durante una operación, fallo suspendido y reintento tras error inesperado. |
 | UI con Compose | `app/src/androidTest/java/com/example/proyecto_semestral/ui/FormComponentsTest.kt` | Etiqueta y estado del botón, clic habilitado, clic deshabilitado, apertura del selector y selección con cierre del menú. |
 
-### Herramientas y aislamiento
+<details>
+<summary><b>Herramientas y aislamiento</b></summary>
 
 - **JUnit 4** ejecuta las pruebas; **Kotest Assertions** aporta las aserciones locales y **MockK** simula los repositorios y la API.
 - **kotlinx-coroutines-test** controla las corrutinas sin esperas reales. `MainDispatcherRule` sustituye `Dispatchers.Main` y lo restaura tras cada prueba.
@@ -275,7 +460,9 @@ Se agregaron **20 pruebas**, cinco por cada categoría de la pauta. Cada prueba 
 - Las 15 pruebas locales corren en la JVM. Las cinco pruebas de UI son instrumentadas y requieren un emulador o dispositivo Android conectado.
 - Ninguna de estas 20 pruebas necesita los microservicios ni una conexión al backend. Se conservan las dos pruebas de ejemplo originales, por lo que la suite completa contiene 22 pruebas.
 
-### Buenas prácticas aplicadas
+</details>
+<details>
+<summary><b>Buenas prácticas aplicadas</b></summary>
 
 - Los componentes bajo prueba se localizan con `onNodeWithTag`: el botón recibe `Modifier.testTag`, y `SelectionField` admite un `testTag` opcional para el campo y etiquetas derivadas para sus opciones. Los textos se comprueban como contenido, no como identificadores.
 - Las esperas asíncronas usan `runTest`, `runCurrent`, `advanceTimeBy` y `advanceUntilIdle`, sin `Thread.sleep()`.
@@ -283,6 +470,7 @@ Se agregaron **20 pruebas**, cinco por cada categoría de la pauta. Cada prueba 
 - Los mocks y los estados se crean por prueba; las respuestas son controladas y no requieren red. Compose sincroniza las interacciones y `runOnIdle` permite comprobar los callbacks.
 - Se separan las pruebas locales en `src/test` y las instrumentadas en `src/androidTest`.
 
+</details>
 ### Ejecutar desde PowerShell
 
 ```powershell
@@ -301,6 +489,15 @@ Reportes HTML:
 - Locales: `app/build/reports/tests/testDebugUnitTest/index.html`.
 - Instrumentadas: `app/build/reports/androidTests/connected/debug/index.html`.
 
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+
+---
+
 ## Proyecto académico
 
 Desarrollado como parte del proyecto semestral de Desarrollo de Aplicaciones Móviles.
+
+<p align="right"><a href="#índice-de-documentación">Volver al índice ↑</a></p>
+
+<div align="center"><b>Master Martini · Aprende, crea y crece.</b></div>
