@@ -1,16 +1,67 @@
 <div align="center">
-  <img src="app/src/main/res/drawable/logo_v3.png" alt="Logo de Master Martini" width="220" />
+  <img src="docs/readme/banner.svg" alt="Master Martini · Aprende, crea, crece" width="100%" />
+  <br />
+  <img src="app/src/main/res/drawable/logo_v3.png" alt="Logo original de Master Martini" width="115" />
 
   # Master Martini
 
-  **Aplicación móvil educativa de recetas y cursos de pastelería.**
+  **Aplicación Android educativa de recetas, cursos y técnicas de pastelería.**
+
+  ![Android](https://img.shields.io/badge/Android-API%2024%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+  ![Kotlin](https://img.shields.io/badge/Kotlin-Mobile-7F52FF?style=flat-square&logo=kotlin&logoColor=white)
+  ![Compose](https://img.shields.io/badge/Jetpack%20Compose-UI-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)
+  ![MVVM](https://img.shields.io/badge/Arquitectura-MVVM-00574F?style=flat-square)
+
+  [Descripción](#descripción) · [Tecnologías](#tecnologías) · [Capturas](#capturas) · [Arquitectura](#arquitectura) · [Ejecución](#ejecución) · [Pruebas](#pruebas-automatizadas)
 </div>
+
+---
 
 ## Descripción
 
 Master Martini es una aplicación Android desarrollada como proyecto semestral. Consume los microservicios Spring Boot del proyecto a través de un **API Gateway** y presenta contenido real de recetas, cursos y lecciones.
 
 La app incluye autenticación con JWT, almacenamiento seguro del token, listado paginado de recetas, detalle de recetas y un **panel de administración** para crear contenido.
+
+## Capturas
+
+<div align="center">
+  <img src="docs/readme/vista-previa.png" alt="Maqueta ilustrativa de seis pantallas de Master Martini" width="100%" />
+</div>
+
+> Vista previa ilustrativa generada a partir de las pantallas reales, con recetas y cursos de ejemplo. No representa una ejecución con el backend conectado ni confirma funciones adicionales como favoritos o inscripción. Las capturas originales tomadas sin conexión están disponibles abajo.
+
+<details>
+<summary><b>Ver las siete capturas originales (backend desconectado)</b></summary>
+<br/>
+<table>
+<tr><th>Inicio</th><th>Explorar · carga</th><th>Explorar · reintento</th></tr>
+<tr><td align="center"><img src="docs/readme/inicio.png" alt="Inicio" width="210"/></td><td align="center"><img src="docs/readme/explorar-carga.png" alt="Explorar · carga" width="210"/></td><td align="center"><img src="docs/readme/explorar-error.png" alt="Explorar · reintento" width="210"/></td></tr>
+<tr><th>Filtro de recetas</th><th>Filtro de cursos</th></tr>
+<tr><td align="center"><img src="docs/readme/recetas.png" alt="Filtro de recetas" width="210"/></td><td align="center"><img src="docs/readme/cursos.png" alt="Filtro de cursos" width="210"/></td></tr>
+<tr><th>Contacto</th><th>Perfil de invitado</th></tr>
+<tr><td align="center"><img src="docs/readme/contacto.png" alt="Contacto" width="210"/></td><td align="center"><img src="docs/readme/perfil.png" alt="Perfil de invitado" width="210"/></td></tr>
+</table>
+</details>
+
+---
+
+## Tecnologías
+
+<div align="center">
+  <img src="docs/readme/tecnologias.png" alt="Presentación ilustrativa del stack tecnológico" width="100%" />
+</div>
+
+> Gráfico ilustrativo: la versión de pruebas utilizada es JUnit 4, como se detalla en la tabla. Los símbolos del gráfico no son necesariamente los logotipos oficiales.
+
+| Área | Librerías y componentes |
+| :--- | :--- |
+| Interfaz | Jetpack Compose, Material 3, Navigation Compose, Android SDK 36 |
+| Red | Retrofit 2.11, Gson, OkHttp 4.12 |
+| Persistencia y seguridad | DataStore Preferences, Android Keystore, AES/GCM, JWT |
+| Multimedia | Coil Compose, android-youtube-player 13.0.0 |
+| Pruebas | JUnit 4, MockK, Kotest Assertions, kotlinx-coroutines-test, Compose UI Test |
+| Construcción | Gradle con Kotlin DSL |
 
 ## Funcionalidades
 
@@ -38,6 +89,22 @@ Puedes descargar y ejecutar en MySQL Workbench el script con cuatro recetas y cu
 [Descargar `inserts_master_martini.txt`](docs/inserts_master_martini.txt)
 
 ## Arquitectura
+
+```mermaid
+flowchart TD
+    A[Android · Jetpack Compose] --> B[ViewModels · MVVM]
+    B --> C[Repositorios · Retrofit]
+    C --> G[API Gateway :8083]
+    G --> R[Recetas :8090]
+    G --> U[Cursos :8091]
+    G --> T[Contacto :8092]
+    G --> H[Auth :8094]
+    R --> DB[(MySQL)]
+    U --> DB
+    T --> DB
+    H --> DB
+```
+
 
 La app mantiene el patrón **MVVM** con separación por capas:
 
@@ -77,13 +144,7 @@ http://10.0.2.2:8083/     (emulador Android)
 
 ### Acceso restringido
 
-El panel **solo** es accesible para la cuenta:
-
-```text
-Correo:     admin@mastermartini.cl
-Contraseña: Admin1234
-Rol:        ADMIN
-```
+El panel está restringido a cuentas con rol `ADMIN`. Configura las credenciales de demostración de forma privada.
 
 La validación se hace en dos niveles:
 
@@ -200,19 +261,6 @@ ui/screens/admin/AdminFormComponents.kt
 
 Solo se declara `INTERNET`, necesario para consumir el Gateway y reproducir videos de YouTube. La selección de imágenes usa el selector de fotos del sistema, por lo que no requiere acceso general al almacenamiento.
 
-## Tecnologías
-
-- Kotlin
-- Jetpack Compose
-- Material 3
-- Android SDK 36
-- Gradle con Kotlin DSL
-- Retrofit 2.11 + Gson
-- OkHttp 4.12
-- DataStore Preferences
-- Coil Compose
-- android-youtube-player 13.0.0
-
 ## Estructura principal
 
 ```text
@@ -304,3 +352,7 @@ Reportes HTML:
 ## Proyecto académico
 
 Desarrollado como parte del proyecto semestral de Desarrollo de Aplicaciones Móviles.
+
+---
+
+<div align="center"><b>Master Martini · Aprende, crea y crece.</b></div>
